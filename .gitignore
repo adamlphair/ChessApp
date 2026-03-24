@@ -1,0 +1,11 @@
+*.local
+coverage
+dist
+dist-ssr
+*.log
+*.log*
+.DS_Store
+.env
+.env.local
+.env.*.local
+node_modules
