@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ChessGame } from './ChessGame'
 import { ChessBoard } from './ChessBoard'
 import './App.css'
@@ -16,13 +16,28 @@ export default function App() {
     handleGameChange()
   }
 
+  // Computer player (black)
+  useEffect(() => {
+    if (game.currentPlayer === 'black') {
+      const timer = setTimeout(() => {
+        game.getComputerMove()
+        handleGameChange()
+      }, 800)
+      return () => clearTimeout(timer)
+    }
+  }, [game, game.currentPlayer])
+
   return (
     <div className="app">
       <div className="container">
         <h1>♟ Chess</h1>
         <div className="info-bar">
           <div className="current-player">
-            Current Player: <strong>{game.currentPlayer.toUpperCase()}</strong>
+            {game.currentPlayer === 'white' ? (
+              <>Your Turn: <strong>WHITE</strong></>
+            ) : (
+              <>Computer is thinking... <strong>BLACK</strong></>
+            )}
           </div>
           <button className="reset-btn" onClick={handleReset}>
             New Game
@@ -30,7 +45,7 @@ export default function App() {
         </div>
         <ChessBoard game={game} onGameChange={handleGameChange} />
         <div className="instructions">
-          <p>Click a piece to select it, then click a highlighted square to move.</p>
+          <p>You play as WHITE. Click a piece to select it, then click a highlighted square to move.</p>
         </div>
       </div>
     </div>

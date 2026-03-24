@@ -55,7 +55,7 @@ export function ChessBoard({ game, onGameChange }: ChessBoardProps) {
               onClick={() => handleSquareClick(r, c)}
             >
               {piece && (
-                <div className={`piece ${piece.color} ${isPieceMove ? 'sele[piece.color]cted-piece' : ''}`}>
+                <div className={`piece ${piece.color} ${isPieceMove ? 'selected-piece' : ''}`}>
                   <span className="piece-symbol">{PIECE_SYMBOLS[piece.type][piece.color]}</span>
                 </div>
               )}

@@ -200,4 +200,48 @@ export class ChessGame {
     this.selectedPos = null
     this.validMoves = []
   }
+
+  getComputerMove(): boolean {
+    // Get all valid moves for the computer
+    const allMoves: Array<{ from: Position; to: Position; captureValue: number }> = []
+
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const piece = this.getPiece({ row: r, col: c })
+        if (piece && piece.color === this.currentPlayer) {
+          const moves = this.getValidMovesForPiece({ row: r, col: c })
+          for (const toPos of moves) {
+            const targetPiece = this.getPiece(toPos)
+            const captureValue = this.getPieceValue(targetPiece)
+            allMoves.push({ from: { row: r, col: c }, to: toPos, captureValue })
+          }
+        }
+      }
+    }
+
+    if (allMoves.length === 0) return false
+
+    // Prioritize capturing moves, then random
+    const capturingMoves = allMoves.filter(m => m.captureValue > 0)
+    const selectedMove =
+      capturingMoves.length > 0
+        ? capturingMoves[Math.floor(Math.random() * capturingMoves.length)]
+        : allMoves[Math.floor(Math.random() * allMoves.length)]
+
+    this.selectedPos = selectedMove.from
+    return this.movePiece(selectedMove.to)
+  }
+
+  private getPieceValue(piece: Piece | null): number {
+    if (!piece) return 0
+    const values: Record<Exclude<PieceType, null>, number> = {
+      P: 1,
+      N: 3,
+      B: 3,
+      R: 5,
+      Q: 9,
+      K: 0,
+    }
+    return values[piece.type]
+  }
 }
