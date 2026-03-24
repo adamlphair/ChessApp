@@ -7,13 +7,13 @@ interface ChessBoardProps {
   onGameChange: () => void
 }
 
-const PIECE_SYMBOLS: Record<Exclude<PieceType, null>, string> = {
-  P: '♟',
-  N: '♞',
-  B: '♝',
-  R: '♜',
-  Q: '♛',
-  K: '♚',
+const PIECE_SYMBOLS: Record<Exclude<PieceType, null>, Record<string, string>> = {
+  P: { white: '♙', black: '♟' },
+  N: { white: '♘', black: '♞' },
+  B: { white: '♗', black: '♝' },
+  R: { white: '♖', black: '♜' },
+  Q: { white: '♕', black: '♛' },
+  K: { white: '♔', black: '♚' },
 }
 
 export function ChessBoard({ game, onGameChange }: ChessBoardProps) {
@@ -55,8 +55,8 @@ export function ChessBoard({ game, onGameChange }: ChessBoardProps) {
               onClick={() => handleSquareClick(r, c)}
             >
               {piece && (
-                <div className={`piece ${piece.color} ${isPieceMove ? 'selected-piece' : ''}`}>
-                  <span className="piece-symbol">{PIECE_SYMBOLS[piece.type]}</span>
+                <div className={`piece ${piece.color} ${isPieceMove ? 'sele[piece.color]cted-piece' : ''}`}>
+                  <span className="piece-symbol">{PIECE_SYMBOLS[piece.type][piece.color]}</span>
                 </div>
               )}
               {isValidMove && <div className="valid-indicator"></div>}

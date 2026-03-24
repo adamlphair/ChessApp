@@ -50,8 +50,10 @@
   font-size: 3.5em;
   cursor: grab;
   user-select: none;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
   transition: transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .piece:hover {
@@ -62,12 +64,18 @@
   animation: pulse 0.5s ease infinite;
 }
 
-.piece.white {
-  filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.3));
+.piece.white .piece-symbol {
+  color: #f0f0f0;
+  text-shadow: 
+    2px 2px 0px rgba(0, 0, 0, 0.5),
+    -1px -1px 0px rgba(0, 0, 0, 0.3);
+  font-weight: bold;
 }
 
-.piece.black {
-  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.3));
+.piece.black .piece-symbol {
+  color: #1a1a1a;
+  text-shadow: 
+    1px 1px 0px rgba(255, 255, 255, 0.4);
 }
 
 @keyframes pulse {
